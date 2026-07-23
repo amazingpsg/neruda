@@ -1,0 +1,139 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #050505;
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* 배경 화면 고정 */
+    font-family: 'Noto Serif KR', serif;
+    color: #fff;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+#play-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 12px 25px;
+    background: rgba(0,0,0,0.7);
+    border: 1px solid #ffcc66;
+    color: #ffcc66;
+    border-radius: 30px;
+    cursor: pointer;
+    z-index: 1000;
+    font-family: inherit;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 204, 102, 0.3);
+}
+
+#play-btn:hover {
+    background: #ffcc66;
+    color: #000;
+    box-shadow: 0 0 20px #ffcc66;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none !important;
+}
+
+#poem-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    /* 배경이 잘 보이도록 짙은 그라데이션 제거, 약간의 어두운 틴트만 유지 */
+    background: rgba(0,0,0,0.6); /* 어두운 막을 여기서 씌움 */
+    min-height: 100vh;
+}
+
+.poem-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #ffcc66;
+    text-shadow: 0 0 10px rgba(255, 204, 102, 0.5);
+    text-align: center;
+    font-weight: 700;
+}
+
+/* PC 환경: 시 전체가 한눈에 보이도록 글씨/줄간격 압축 */
+.stanza {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 8px; /* 간격 최소화 */
+    text-align: center;
+    font-size: 1.1rem; /* 한 화면에 들어오도록 폰트 축소 */
+    line-height: 1.4;
+    opacity: 0.3;
+    transition: opacity 1s ease, text-shadow 1s ease, color 1s ease, transform 1s ease;
+}
+
+.stanza.highlight {
+    opacity: 1;
+    color: #fff2cc;
+    text-shadow: 0 0 15px rgba(255, 215, 100, 0.8), 0 0 30px rgba(255, 180, 50, 0.5);
+    transform: scale(1.02);
+}
+
+#end-message {
+    margin-top: 20px;
+    color: #ccc;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+/* 모바일 환경: 배경화면 유지하고 2줄씩(1개 stanza)만 보이도록 설정 */
+@media (max-width: 768px) {
+    #poem-container {
+        position: relative;
+        justify-content: center;
+        overflow: hidden;
+    }
+    
+    .poem-title {
+        font-size: 1.8rem;
+        position: absolute;
+        top: 15%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        margin-bottom: 0;
+    }
+    
+    .stanza {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        font-size: 1.3rem; /* 모바일에선 읽기 편하게 크기 키움 */
+        line-height: 1.6;
+        opacity: 0; /* 전부 안 보이게 숨김 */
+        margin-bottom: 0;
+        pointer-events: none;
+    }
+    
+    .stanza.highlight {
+        opacity: 1; /* 하이라이트된 녀석(약 2줄 분량)만 등장 */
+        transform: translate(-50%, -50%) scale(1.05);
+        pointer-events: auto;
+    }
+    
+    #play-btn {
+        bottom: 20px;
+        right: 20px;
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+}

@@ -3,8 +3,17 @@ const stanzas = document.querySelectorAll('.stanza');
 const endMessage = document.getElementById('end-message');
 
 let currentStanzaIndex = 0;
-let currentAudio = null;
 let isPlaying = false;
+
+// 모바일 자동재생 정책을 우회하기 위해 단일 Audio 객체를 생성하여 재사용합니다.
+const audioElement = new Audio();
+
+// 낭독이 끝나면 다음 구절로 넘어가는 이벤트 리스너 (처음 한 번만 등록)
+audioElement.addEventListener('ended', () => {
+    currentStanzaIndex++;
+    // 약간의 여운(0.8초) 뒤 다음 구절
+    setTimeout(playNextStanza, 800);
+});
 
 playBtn.addEventListener('click', () => {
     if (isPlaying) return;
@@ -14,8 +23,9 @@ playBtn.addEventListener('click', () => {
     playBtn.style.opacity = '0';
     setTimeout(() => { playBtn.style.display = 'none'; }, 500);
     
-    // 0.5초 뒤 낭독 시작
-    setTimeout(playNextStanza, 500);
+    // 모바일 브라우저 정책(Autoplay)을 통과하기 위해,
+    // 반드시 사용자가 버튼을 '클릭'한 이 함수 내에서 즉시 첫 번째 play()가 호출되어야 합니다.
+    playNextStanza();
 });
 
 function playNextStanza() {
@@ -40,17 +50,10 @@ function playNextStanza() {
         currentStanza.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     
-    // 미리 녹음된 MP3 오디오 파일 재생
-    const audioPath = `${currentStanzaIndex}.mp3`;
-    currentAudio = new Audio(audioPath);
+    // 동일한 오디오 객체의 주소(src)만 바꿔치기하여 재생
+    audioElement.src = `${currentStanzaIndex}.mp3`;
     
-    currentAudio.addEventListener('ended', () => {
-        currentStanzaIndex++;
-        // 약간의 여운(0.8초) 뒤 다음 구절
-        setTimeout(playNextStanza, 800);
-    });
-    
-    currentAudio.play().catch(e => {
+    audioElement.play().catch(e => {
         console.error("Audio play failed:", e);
         // 오디오 실패 시 4초 후 강제 다음 구절 (텍스트 길이 대략 4초라 가정)
         setTimeout(() => {
